@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from "react-redux";
+import { loginUser } from "../../action/authAction";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -9,14 +11,26 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
 
-  const handleSubmit = (event) => {
+  const dispatch = useDispatch();
+
+  const { loading, error } = useSelector(
+    (state) => state.auth
+  );
+
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
     const form = event.currentTarget;
     setValidated(true);
-
-    if (form.checkValidity()) {
-      navigate('/');
-    }
+        if (form.checkValidity()) {
+          const result = await dispatch(
+           loginUser({ email, password })
+          );
+        if (loginUser.fulfilled.match(result)) {
+          navigate("/");
+        }
+      }
   };
 
   return (
@@ -29,30 +43,23 @@ export default function LoginPage() {
           <i className="bi bi-asterisk"></i>
           <span>Spark Admin</span>
         </Link>
-
         <p className="login-subtitle">Please sign in to access your dashboard</p>
-
-        <form
-          id="loginForm"
-          className={`needs-validation${validated ? ' was-validated' : ''}`}
-          noValidate
-          onSubmit={handleSubmit}
-        >
+        {error && (
+            <div className="alert alert-danger mt-3" role="alert">
+                <i className="bi bi-exclamation-circle me-2"></i>
+                {error}
+            </div>
+        )}
+        <form id="loginForm" className={`needs-validation${validated ? ' was-validated' : ''}`}
+           onSubmit={handleSubmit}>
           <div className="login-form-group">
             <label htmlFor="email" className="login-form-label">
               Email Address
             </label>
             <div className="login-input-group">
               <i className="bi bi-envelope input-icon"></i>
-              <input
-                type="email"
-                id="email"
-                className="login-input"
-                placeholder="name@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+              <input type="email" id="email" className="login-input" placeholder="name@company.com" value={email}
+                onChange={(e) => setEmail(e.target.value)} required />
             </div>
           </div>
 
@@ -99,8 +106,8 @@ export default function LoginPage() {
             </a>
           </div>
 
-          <button type="submit" className="btn-login" id="btn-submit">
-            <span>Sign In to Dashboard</span>
+          <button type="submit" className="btn-login" id="btn-submit" disabled={loading}>
+            <span>{loading ? "Signing In..." : "Sign In to Dashboard"}</span>
             <i className="bi bi-arrow-right"></i>
           </button>
         </form>
