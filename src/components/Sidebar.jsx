@@ -34,6 +34,12 @@ export default function Sidebar({ isOpen, onClose }) {
               </NavLink>
             </li>
             <li className="sidebar-menu-item">
+              <NavLink to="/Users" className={navLinkClass} id="menu-usermeules" title="Users" onClick={onClose}>
+                <i className="bi bi-table"></i>
+                <span>Users</span>
+              </NavLink>
+            </li>
+            <li className="sidebar-menu-item">
               <NavLink to="/forms" className={navLinkClass} id="menu-uiforms" title="Forms and Input" onClick={onClose}>
                 <i className="bi bi-input-cursor-text"></i>
                 <span>Forms &amp; Input</span>

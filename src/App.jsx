@@ -7,6 +7,7 @@ import ButtonsAlertsPage from './pages/ButtonsAlertsPage';
 import BlankPage from './pages/BlankPage';
 import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
+import Users from './pages/Users';
 
 export default function App() {
   return (
@@ -18,6 +19,8 @@ export default function App() {
           <Route path="/forms" element={<FormsPage />} />
           <Route path="/buttons" element={<ButtonsAlertsPage />} />
           <Route path="/blank" element={<BlankPage />} />
+          <Route path="/users" element={<Users />} />
+          {/* <Route path="/users/create" element={<CreateUser />} /> */}
         </Route>
 
         <Route path="/login" element={<LoginPage />} />
